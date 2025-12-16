@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAI - Construction & Home Services Platform</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Configuration (Optional, but good practice for custom colors) -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "mai-blue": "#004080", // Deep corporate blue
+              "mai-accent": "#0056b3", // Lighter blue for accents/buttons
+              "mai-dark": "#1f2937", // Dark text/background
+              "mai-light": "#f3f4f6", // Light background
+            },
+            // Custom animation keyframes
+            keyframes: {
+              slideUpFadeIn: {
+                "0%": { transform: "translateY(20px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+            },
+            // Custom animation utility
+            animation: {
+              "slide-in": "slideUpFadeIn 0.8s ease-out forwards",
+              "fade-in": "fadeIn 1s ease-out forwards",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="text-mai-dark font-sans antialiased">
+    <!-- 1. Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+      <div class="container-max flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a
+          href="#"
+          class="text-2xl font-extrabold text-mai-blue tracking-tight"
+        >
+          MAI
+          <span class="text-sm font-normal text-gray-500 block -mt-1"
+            >We Build Homes</span
+          >
+        </a>
+
+        <!-- Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex space-x-8 text-sm font-medium">
+          <a
+            href="#"
+            class="text-gray-600 hover:text-mai-accent transition-colors"
+            >Home</a
+          >
+          <a
+            href="#"
+            class="text-gray-600 hover:text-mai-accent transition-colors"
+            >How It Works</a
+          >
+          <a
+            href="#"
+            class="text-gray-600 hover:text-mai-accent transition-colors"
+            >Project</a
+          >
+          <a
+            href="#"
+            class="text-gray-600 hover:text-mai-accent transition-colors"
+            >Blogs</a
+          >
+          <a
+            href="#"
+            class="text-gray-600 hover:text-mai-accent transition-colors"
+            >DIY Worktops</a
+          >
+        </nav>
+
+        <!-- CTA Buttons / User Actions -->
+        <div class="flex items-center space-x-4">
+          <button
+            class="hidden sm:inline-flex items-center text-sm font-medium text-mai-blue hover:text-mai-accent transition-colors"
+          >
+            <svg
+              class="w-5 h-5 mr-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              ></path>
+            </svg>
+            Sign In
+          </button>
+          <button
+            class="bg-mai-blue text-white px-4 py-2 rounded-lg text-sm font-medium btn-primary hidden md:inline-block"
+          >
+            Post Project
+          </button>
+          <button
+            class="bg-mai-blue text-white px-4 py-2 rounded-lg text-sm font-medium btn-primary hidden md:inline-block"
+          >
+            Send Proposal
+          </button>
+          <button
+            class="bg-mai-blue text-white px-4 py-2 rounded-lg text-sm font-medium btn-primary hidden md:inline-block"
+          >
+            Apply Internship
+          </button>
+          <!-- Mobile Menu Button (Hamburger) -->
+          <button
+            class="lg:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100 transition-colors"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section class="hero-bg relative text-white overflow-hidden">
+        <div
+          class="container-max flex flex-col lg:flex-row items-center pt-16 pb-24 lg:pt-24 lg:pb-32 relative z-10"
+        >
+          <!-- Left Content -->
+          <div class="lg:w-1/2 hero-content text-center lg:text-left">
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 opacity-0"
+            >
+              Connect With Highly-Rated Professionals Near You.
+            </h1>
+            <p class="text-lg mb-8 text-gray-200 opacity-0">
+              Get matched with trusted traders at the right price in less time.
+            </p>
+
+            <div
+              class="flex justify-center lg:justify-start space-x-4 cta-group opacity-0"
+            >
+              <a
+                href="#"
+                class="bg-mai-accent text-white px-6 py-3 rounded-lg font-semibold btn-primary"
+              >
+                Book a Demo
+              </a>
+              <a
+                href="#"
+                class="bg-white text-mai-dark px-6 py-3 rounded-lg font-semibold btn-secondary"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay -->
+        <div class="hero-overlay"></div>
+      </section>
+
+      <!-- 3. Services Section -->
+      <section class="section-padding bg-white">
+        <div
+          class="container-max flex flex-col md:flex-row items-start md:items-center justify-between"
+        >
+          <h2 class="text-3xl font-bold text-mai-dark mb-6 md:mb-0">
+            End to End Home Service
+          </h2>
+          <a
+            href="#"
+            class="bg-mai-blue text-white px-6 py-3 rounded-lg font-semibold btn-primary"
+          >
+            View All Services
+          </a>
+        </div>
+
+        <!-- Placeholder for Service Cards/Grid -->
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <!-- Example Service Card -->
+          <!-- Service Card -->
+            <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42529.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Carpenter
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42530.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Painting
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42531.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Guttering
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42532.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Locksmith
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42533.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Door Fitting
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42534.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Wall Cladding
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42535.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Electrical
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42536.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Roofing
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42537.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Gas Works
+        </p>
+      </div>
+
+      <div class="relative group rounded-2xl overflow-hidden">
+        <img src="image/Second  & Third Section/Rectangle 42538.png"
+          class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        <p class="absolute bottom-4 w-full text-center text-white font-medium text-lg">
+          Plumbing
+        </p>
+      </div>
+
+    </div>
+        </div>
+      </section>
+
+      <!-- 4. Information / Stats Section -->
+      <section class="section-padding bg-mai-light">
+        <div class="container-max max-w-3xl mx-auto text-center">
+          <h2
+            class="text-3xl font-bold text-mai-dark mb-4 opacity-0"
+            style="animation: fadeIn 1s ease-out 0.2s forwards"
+          >
+            The Real Stats Behind UK Home Services
+          </h2>
+          <p
+            class="text-lg text-gray-600 opacity-0"
+            style="animation: fadeIn 1s ease-out 0.4s forwards"
+          >
+            Over 32% of homeowners say hiring a trustworthy professional is
+            harder than the actual renovation. Around 1 in 4 projects in the UK
+            either get delayed or dropped completely just because people can't
+            find the right help. We built this platform to finally close the gap
+            between people who need home or commercial services and the experts
+            who can actually get the job done.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. Feature Cards Section -->
+      <section class="section-padding bg-white">
+        <div class="container-max text-center mb-12">
+          <h2 class="text-2xl font-bold text-mai-dark mb-2">
+            MAI Leading Innovation in Construction & Property Improvement
+          </h2>
+          <p class="text-gray-600 max-w-3xl mx-auto">
+            MAI stands at the forefront of innovation in construction and
+            property improvement, hosting a wide range of Projects—from painting
+            and furnishing to bathroom upscaling, kitchen remodelling, stone
+            worktop installations, and more.
+          </p>
+        </div>
+
+        <div class="container-max grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Trader -->
+         <article
+  class="group bg-mai-blue text-white p-8 rounded-xl shadow-lg
+         relative overflow-hidden
+         transition-all duration-500 ease-out
+         hover:scale-[1.06]
+         hover:shadow-2xl
+         hover:z-20"
+>
+  <h3 class="text-3xl font-bold mb-4">Trader</h3>
+
+  <p class="text-gray-200 mb-8">
+    Register now to find trusted home services and verified traders for free online.
+  </p>
+
+  <div class="flex space-x-4">
+    <a class="bg-mai-accent text-white px-5 py-2 rounded-lg font-semibold text-sm">
+      View All Trader
+    </a>
+    <a class="bg-white text-mai-dark px-5 py-2 rounded-lg font-semibold text-sm">
+      How It Works
+    </a>
+  </div>
+
+  <img
+    src="image/Fouth Section/Trader.png"
+    class="absolute bottom-0 right-0 h-48 opacity-70
+           transition-transform duration-500
+           group-hover:scale-110"
+  />
+</article>
+
+
+          <!-- Card 2: Project Owner -->
+          <article
+  class="group bg-mai-dark text-white p-8 rounded-xl shadow-lg
+         relative overflow-hidden
+         transition-all duration-500 ease-out
+         hover:scale-[1.06]
+         hover:shadow-2xl
+         hover:z-20"
+>
+  <h3 class="text-3xl font-bold mb-4">Project Owner</h3>
+
+  <p class="text-gray-200 mb-8">
+    Manage your home improvement projects with ease.
+    Find, hire, and manage verified professionals.
+  </p>
+
+  <div class="flex space-x-4">
+    <a class="bg-mai-accent text-white px-5 py-2 rounded-lg font-semibold text-sm">
+      Start Project
+    </a>
+  </div>
+
+  <img
+    src="image/Fouth Section/Project Owner.png"
+    class="absolute bottom-0 right-0 h-48 opacity-70
+           transition-transform duration-500
+           group-hover:scale-110"
+  />
+</article>
+
+
+          <!-- Card 3: Intern -->
+          <article
+            class="feature-card bg-gray-200 text-mai-dark p-8 rounded-xl shadow-lg relative overflow-hidden"
+          >
+            <h3 class="text-3xl font-bold mb-4">Intern</h3>
+            <p class="text-gray-700 mb-8">
+              Kickstart your career in construction and property. Find
+              internship opportunities with top-rated traders and gain
+              invaluable on-the-job experience. Apply today!
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="bg-mai-blue text-white px-5 py-2 rounded-lg font-semibold text-sm btn-primary"
+              >
+                Apply Now
+              </a>
+            </div>
+            <!-- Placeholder Image for Intern -->
+            <img
+              src="image/Fouth Section/Intern.png"
+              alt="Intern profile"
+              class="absolute bottom-0 right-0 h-48 w-auto object-cover opacity-70"
+              style="clip-path: polygon(0 50%, 100% 100%, 100% 0)"
+            />
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Traders Profile Section (Horizontal Scroll) -->
+      <section class="section-padding bg-mai-light">
+        <div class="container-max text-center mb-12">
+          <h2 class="text-3xl font-bold text-mai-dark mb-4">
+            Traders - Why Traders Choose MAI
+          </h2>
+          <p class="text-gray-600 max-w-4xl mx-auto">
+            MAI upholds high standards by thoroughly vetting all Traders,
+            ensuring only top professionals are featured. Traders enjoy
+            consistent inquiries, effective communication, and tools to enhance
+            credibility and showcase their work.
+          </p>
+        </div>
+
+        <!-- Horizontal Scroll Container -->
+        <div
+          class="container-max horizontal-scroll-container overflow-x-auto whitespace-nowrap pb-6"
+        >
+          <div class="inline-flex space-x-6 px-4 sm:px-0">
+            <!-- Trader Card 1 -->
+            <div
+              class="w-64 inline-block feature-card bg-white rounded-xl shadow-lg overflow-hidden"
+            >
+              <div class="relative h-64">
+                <img
+                  src="image/Fifth Section/construction-industry-workers-1.png"
+                  alt="Robert Fox"
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+                >
+                  <p class="text-xl font-bold">Robert Fox</p>
+                  <p class="text-sm text-gray-300">Birmingham</p>
+                </div>
+              </div>
+            </div>
+            <!-- Trader Card 2 -->
+            <div
+              class="w-64 inline-block feature-card bg-white rounded-xl shadow-lg overflow-hidden"
+            >
+              <div class="relative h-64">
+                <img
+                  src="image/Fifth Section/construction-industry-workers.png"
+                  alt="Marvin McKinney"
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+                >
+                  <p class="text-xl font-bold">Marvin McKinney</p>
+                  <p class="text-sm text-gray-300">Greater London</p>
+                </div>
+              </div>
+            </div>
+            <!-- Trader Card 3 -->
+            <div
+              class="w-64 inline-block feature-card bg-white rounded-xl shadow-lg overflow-hidden"
+            >
+              <div class="relative h-64">
+                <img
+                  src="image/Fifth Section/handsome-business-man-engineer-hard-hat-building-1.png"
+                  alt="Guy Hawkins"
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+                >
+                  <p class="text-xl font-bold">Guy Hawkins</p>
+                  <p class="text-sm text-gray-300">Birmingham</p>
+                </div>
+              </div>
+            </div>
+            <!-- Trader Card 4 -->
+            <div
+              class="w-64 inline-block feature-card bg-white rounded-xl shadow-lg overflow-hidden"
+            >
+              <div class="relative h-64">
+                <img
+                  src="image/Fifth Section/handsome-business-man-engineer-hard-hat-building.png"
+                  alt="Jane Cooper"
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+                >
+                  <p class="text-xl font-bold">Jane Cooper</p>
+                  <p class="text-sm text-gray-300">Greater London</p>
+                </div>
+              </div>
+            </div>
+            <!-- Trader Card 5 -->
+            <div
+              class="w-64 inline-block feature-card bg-white rounded-xl shadow-lg overflow-hidden"
+            >
+              <div class="relative h-64">
+                <img
+                  src="image/Fifth Section/male-construction-worker-standing-with-safty-hat-hand-crossed.png"
+                  alt="Ronald Richards"
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+                >
+                  <p class="text-xl font-bold">Ronald Richards</p>
+                  <p class="text-sm text-gray-300">Birmingham</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container-max text-center mt-8">
+          <a
+            href="#"
+            class="bg-mai-blue text-white px-8 py-3 rounded-lg font-semibold btn-primary"
+          >
+            View All Trader
+          </a>
+        </div>
+      </section>
+
+     <!-- 7. Blog Section -->
+<section class="section-padding bg-white">
+  <div class="container-max flex flex-col md:flex-row items-start md:items-center justify-between mb-12">
+    <div class="mb-6 md:mb-0">
+      <h2 class="text-3xl font-bold text-mai-dark mb-2">Latest BLOG</h2>
+      <p class="text-gray-600 max-w-xl">
+        Explore MAI's expert blogs for valuable insights, practical tips, and the latest industry updates. Our articles cover a range of topics to help you stay informed and make informed decisions.
+      </p>
+    </div>
+    <a href="#" class="bg-mai-blue text-white px-6 py-3 rounded-lg font-semibold btn-primary">
+      View All Blogs
+    </a>
+  </div>
+
+  <!-- Blog Grid -->
+  <div class="container-max grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    
+    <!-- Blog Card 1 (Large) -->
+    <article class="relative group lg:col-span-2 h-96 overflow-hidden rounded-lg">
+      <img src="image/Sixth Section/beautiful-interior-design.png" alt="Modern living room interior" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-start p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <h3 class="text-xl font-bold text-white mb-2">The Ultimate Guide to Kitchen Remodeling in 2024</h3>
+        <p class="text-white mb-1">October 25, 2024 | Design</p>
+      </div>
+    </article>
+
+    <!-- Blog Card 2 (Small) -->
+    <article class="relative group h-48 overflow-hidden rounded-lg">
+      <img src="image/Sixth Section/cosmetics-product-advertising-stand-exhibition-wooden-podium-green-background-with-leaves-sha.png" alt="Stylish dining area" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-start p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <h3 class="text-lg font-bold text-white mb-1">5 Tips for Hiring a Trustworthy Plumber</h3>
+        <p class="text-white text-sm">October 20, 2024 | Tips</p>
+      </div>
+    </article>
+
+    <!-- Blog Card 3 (Small) -->
+    <article class="relative group h-48 overflow-hidden rounded-lg">
+      <img src="image/Sixth Section/high-detailed-picture-modern-interior-design.png" alt="Bedroom with soft lighting" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-start p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <h3 class="text-lg font-bold text-white mb-1">Maximizing Space in Small UK Homes</h3>
+        <p class="text-white text-sm">October 15, 2024 | Architecture</p>
+      </div>
+    </article>
+
+    <!-- Blog Card 4 (Small) -->
+    <article class="relative group h-48 overflow-hidden rounded-lg">
+      <img src="image/Sixth Section/minimalist-decor-ambient-lighting.png" alt="Modern office interior" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-start p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <h3 class="text-lg font-bold text-white mb-1">The Future of Sustainable Building Materials</h3>
+        <p class="text-white text-sm">October 10, 2024 | Sustainability</p>
+      </div>
+    </article>
+
+    <!-- Blog Card 5 (Small) -->
+    <article class="relative group h-48 overflow-hidden rounded-lg">
+      <img src="image/Sixth Section/modern-apartment-with-ecofriendly-features-energyefficient-systems.png" alt="Outdoor patio with plants" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-start p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <h3 class="text-lg font-bold text-white mb-1">Essential Tools for Every DIY Enthusiast</h3>
+        <p class="text-white text-sm">October 5, 2024 | DIY</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-mai-dark text-white pt-16 pb-8">
+      <div
+        class="container-max grid grid-cols-2 md:grid-cols-5 gap-8 border-b border-gray-700 pb-12"
+      >
+        <!-- Logo/Contact -->
+        <div>
+          <a href="#" class="text-2xl font-extrabold text-white tracking-tight">
+            MAI
+            <span class="text-sm font-normal text-gray-400 block -mt-1"
+              >We Build Homes</span
+            >
+          </a>
+          <p class="text-sm text-gray-400 mt-4">
+            MAI Corporation Ltd, 1 De La Warr Way Cambourne, Cambridge, CB23 6DX
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold mb-4 text-gray-200">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >About Us</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Contact Us</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Careers</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >FAQ</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-semibold mb-4 text-gray-200">Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Renovation</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Plumbing</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Electrical</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Painting</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="font-semibold mb-4 text-gray-200">Legal</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Terms & Conditions</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Privacy Policy</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-mai-accent transition-colors"
+                >Cookie Policy</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Social -->
+        <div class="col-span-2 md:col-span-1">
+          <h4 class="font-semibold mb-4 text-gray-200">Connect</h4>
+          <div class="flex space-x-4">
+            <!-- Placeholder Social Icons -->
+            <a
+              href="#"
+              class="text-gray-400 hover:text-mai-accent transition-colors"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.772 1.69 4.92 4.92.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.252-1.69 4.772-4.92 4.92-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.772-1.69-4.92-4.92-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.252 1.69-4.772 4.92-4.92 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.623-6.98 6.98-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.2 4.357 2.623 6.78 6.98 6.98 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c4.357-.2 6.78-2.623 6.98-6.98.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.2-4.358-2.623-6.78-6.98-6.98-1.28-.058-1.688-.072-4.947-.072zM12 5.5c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5 6.5-2.91 6.5-6.5-2.91-6.5-6.5-6.5zm0 11c-2.485 0-4.5-2.015-4.5-4.5s2.015-4.5 4.5-4.5 4.5 2.015 4.5 4.5-2.015 4.5-4.5 4.5zm6.5-11.5c-.828 0-1.5-.672-1.5-1.5s.672-1.5 1.5-1.5 1.5.672 1.5 1.5-.672 1.5-1.5 1.5z"
+                />
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="text-gray-400 hover:text-mai-accent transition-colors"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M22.23 6.08c-.73.33-1.52.55-2.35.65.84-.5 1.49-1.29 1.8-2.24-.78.46-1.64.8-2.55.98-.73-.78-1.77-1.27-2.93-1.27-2.22 0-4.03 1.81-4.03 4.03 0 .32.04.63.11.93-3.35-.17-6.32-1.77-8.31-4.21-.35.6-.55 1.3-.55 2.04 0 1.4.71 2.64 1.79 3.36-.66-.02-1.28-.2-1.82-.5v.05c0 1.96 1.39 3.6 3.24 3.97-.34.09-.7.14-1.07.14-.26 0-.52-.03-.77-.07.51 1.61 1.99 2.78 3.75 2.81-1.38 1.08-3.12 1.73-5.02 1.73-.33 0-.66-.02-.98-.06 1.79 1.15 3.92 1.82 6.2 1.82 7.44 0 11.5-6.16 11.5-11.5 0-.17-.0-.34-.01-.51.79-.57 1.47-1.28 2.01-2.08z"
+                />
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="text-gray-400 hover:text-mai-accent transition-colors"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.263-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="container-max mt-8 text-center md:text-left">
+        <p class="text-sm text-gray-500">
+          &copy; Copyright MyProject All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
